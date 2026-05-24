@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Am I Vegan? — Der ultimative vegane Reinheitstest</title>
+  <meta name="description" content="Finde heraus, ob du wirklich 100% vegan lebst. Ein satirischer und philosophischer Reinheitstest über vegane Ethik und Perfektionismus.">
+  
+  <!-- Preconnect to Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Styling -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background canvas for floating particles -->
+  <canvas id="ambient-particles" aria-hidden="true"></canvas>
+  
+  <!-- Header with language toggle and branding -->
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">🌱</span>
+      <span class="brand-name">Am I Vegan?</span>
+    </div>
+    <button id="lang-toggle" class="btn-lang" aria-label="Sprache wechseln / Switch language">
+      DE
+    </button>
+  </header>
+
+  <!-- Main quiz container -->
+  <main class="app-container">
+    <section class="glass-card" id="quiz-card" role="region" aria-live="polite">
+      
+      <!-- VIEW 1: START SCREEN -->
+      <div id="view-start" class="view-panel active">
+        <div class="logo-container">
+          <svg class="leaf-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Am I Vegan Logo">
+            <!-- Smooth stylized leaf combining into a question mark -->
+            <path d="M50 90C50 90 20 65 20 45C20 28.4315 33.4315 15 50 15C66.5685 15 80 28.4315 80 45C80 55 72 68 60 76" stroke="url(#leaf-gradient)" stroke-width="8" stroke-linecap="round"/>
+            <path d="M50 35C45 35 41 38 41 42" stroke="url(#leaf-gradient)" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="50" cy="90" r="4" fill="#52b788"/>
+            <defs>
+              <linearGradient id="leaf-gradient" x1="20" y1="15" x2="80" y2="90" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#74c69d" />
+                <stop offset="50%" stop-color="#52b788" />
+                <stop offset="100%" stop-color="#2d6a4f" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1 id="start-title">Bin ich vegan?</h1>
+        <p id="start-subtitle" class="subtitle">Der unbarmherzige Reinheitstest für deinen Lebensstil.</p>
+        
+        <form id="start-form" class="start-form" novalidate>
+          <div class="input-group">
+            <input type="text" id="player-name" required placeholder=" " autocomplete="name">
+            <label for="player-name" id="label-player-name">Dein Name</label>
+            <span class="input-underline"></span>
+          </div>
+          <button type="submit" id="btn-start-game" class="btn btn-primary">
+            Test starten!
+          </button>
+        </form>
+      </div>
+
+      <!-- VIEW 2: QUIZ SCREEN -->
+      <div id="view-quiz" class="view-panel">
+        <div class="quiz-header">
+          <div class="progress-container">
+            <span id="quiz-progress-text" class="progress-text">Frage 1 von 155</span>
+            <div class="progress-bar-bg">
+              <div id="quiz-progress-bar" class="progress-bar-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+          <div class="score-badge">
+            <span id="score-label">Reinheit:</span>
+            <span id="score-value" class="score-num">0</span>
+          </div>
+        </div>
+        
+        <div class="question-container">
+          <p id="question-text">Lädst du gerade dein Gerät mit Ökostrom?</p>
+        </div>
+        
+        <div class="quiz-actions">
+          <button id="btn-answer-pure" class="btn btn-pure">
+            MEINE SEELE IST REIN
+          </button>
+          <button id="btn-answer-fail" class="btn btn-fail" aria-label="Ich habe gesündigt (Test nicht bestanden)">
+            <!-- Satirical empty red button -->
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- VIEW 3: FAIL SCREEN -->
+      <div id="view-fail" class="view-panel">
+        <div class="result-header">
+          <span class="result-emoji" aria-hidden="true">🥀</span>
+          <h2 id="fail-title">Du hast versagt!</h2>
+          <p id="fail-feedback" class="percentage-msg">Du bist heute zu 12% vegan. Streng dich an.</p>
+          <p id="fail-score-detail" class="detail-msg">Jonah, du hast 18 Fragen beantwortet, bevor deine Purity gebrochen wurde.</p>
+        </div>
+
+        <div class="leaderboard-section">
+          <h3 id="leaderboard-title">Bestenliste</h3>
+          <ol id="leaderboard-list" class="leaderboard-list">
+            <!-- Dynamic entries -->
+          </ol>
+        </div>
+
+        <div class="result-actions">
+          <button id="btn-save-score" class="btn btn-primary">Score speichern</button>
+          <div class="btn-group">
+            <button id="btn-share-score" class="btn btn-secondary">Ergebnis teilen</button>
+            <button id="btn-show-reflections" class="btn btn-accent">Gedanken</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 4: SUCCESS SCREEN -->
+      <div id="view-success" class="view-panel">
+        <div class="result-header">
+          <span class="result-emoji" aria-hidden="true">🎉</span>
+          <h2 id="success-title">Unglaublich!</h2>
+          <p id="success-feedback" class="percentage-msg">Du bist zu 100% vegan! Du bist ein Heiliger.</p>
+        </div>
+
+        <div class="leaderboard-section">
+          <h3 id="leaderboard-title-success">Bestenliste</h3>
+          <ol id="leaderboard-list-success" class="leaderboard-list">
+            <!-- Dynamic entries -->
+          </ol>
+        </div>
+
+        <div class="result-actions">
+          <button id="btn-save-score-success" class="btn btn-primary">Score speichern</button>
+          <div class="btn-group">
+            <button id="btn-share-score-success" class="btn btn-secondary">Ergebnis teilen</button>
+            <button id="btn-show-reflections-success" class="btn btn-accent">Gedanken</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 5: REFLECTION SCREEN -->
+      <div id="view-reflections" class="view-panel">
+        <h2 id="reflection-title">Was ist vegan?</h2>
+        <div class="reflection-content scrollable">
+          <p id="reflection-p1">
+            Sprache ist sowohl eine Befreiung als auch ein Käfig. Der unmögliche Standard, „perfekt vegan“ zu sein, ist unrealistisch und unerreichbar, weil die Schwelle unerreichbar hoch angesetzt ist.
+          </p>
+          <p id="reflection-p2">
+            Dieser Test sollte die Absurdität des binären Denkens aufzeigen – Veganismus entweder als „rein“ oder als „gescheitert“ darzustellen. Doch die Realität ist komplexer:
+          </p>
+          <ul class="reflection-bullets">
+            <li><span class="bullet-check">✅</span> <span id="reflection-b1">Wenn Veganismus als ethische Identität gesehen wird, würden manche argumentieren, dass selbst 99% nicht ausreichen.</span></li>
+            <li><span class="bullet-check">✅</span> <span id="reflection-b2">Wenn Veganismus als richtungsweisende Verpflichtung gesehen wird, dann sind selbst 90% ein bedeutender Fortschritt.</span></li>
+            <li><span class="bullet-check">✅</span> <span id="reflection-b3">Wenn Veganismus ein Werkzeug zur Veränderung ist, dann zählt Inklusivität mehr als Perfektion.</span></li>
+          </ul>
+          <p id="reflection-p3">
+            Reinheit ist selten das Ziel – Absicht und Handeln zählen mehr als die makellose Einhaltung einer Regel.
+          </p>
+          <p id="reflection-p4">
+            Veganismus, künstlerisch betrachtet, ist keine unberührte weiße Leinwand – es ist ein fortlaufender Prozess, durchzogen von Versuchen, Fehlern, Anpassungen und Weiterentwicklung. Eine wahre Philosophie der Ethik sollte einladend sein, nicht ausgrenzend.
+          </p>
+          <p id="reflection-p5">
+            Wir müssen uns fragen: Ist es wichtiger, das Etikett aufrechtzuerhalten, oder die Zahl der Menschen zu erhöhen, die sich in Richtung eines ethischen Konsums bewegen?
+          </p>
+          <p id="reflection-p6">
+            Niemand trifft bei jeder Entscheidung eine „perfekt ethische“ Wahl. Was zählt, ist das Bemühen, Schaden zu verringern, es besser zu machen und andere zu ermutigen – nicht durch Verurteilung, sondern durch Inspiration.
+          </p>
+        </div>
+        <button id="btn-restart" class="btn btn-primary">Erneut versuchen</button>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>© 2026 Am I Vegan? — Mit Liebe, Humor und Philosophie gestaltet.</p>
+  </footer>
+
+  <!-- Toast notification for copy to clipboard -->
+  <div id="toast" class="toast" role="alert" aria-live="assertive">Ergebnis in die Zwischenablage kopiert!</div>
+
+  <!-- Game Logic -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
